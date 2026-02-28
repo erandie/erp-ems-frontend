@@ -1,0 +1,585 @@
+/* Users.css - Dark Theme with Animations */
+
+/* Base styles and animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px rgba(204, 153, 170, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(204, 153, 170, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(204, 153, 170, 0.3);
+    }
+}
+
+/* Container styles */
+.users-container {
+    padding: 24px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Dark theme variables */
+.dark-theme {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #3d3d3d;
+    --text-primary: #e0e0e0;
+    --text-secondary: #999;
+    --text-muted: #666;
+    --accent-primary: #cc99aa;
+    --accent-secondary: #b38092;
+    --border-color: #404040;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Card styles */
+.users-card {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px var(--shadow-color) !important;
+    animation: fadeIn 0.5s ease-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.users-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Card title */
+.card-title {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+.total-users-tag {
+    animation: pulse 2s infinite;
+    background: var(--bg-tertiary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--accent-primary) !important;
+}
+
+/* Card actions */
+.card-actions {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Search input */
+.search-input {
+    width: 250px;
+    background: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 20px !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease !important;
+}
+
+.search-input:hover,
+.search-input:focus {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 10px rgba(204, 153, 170, 0.3) !important;
+    transform: translateY(-1px);
+}
+
+.search-input input {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+/* Filter select */
+.filter-select {
+    width: 180px;
+}
+
+.filter-select .ant-select-selector {
+    background: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 20px !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease !important;
+}
+
+.filter-select:hover .ant-select-selector {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 10px rgba(204, 153, 170, 0.3) !important;
+    transform: translateY(-1px);
+}
+
+.filter-select .ant-select-selection-item {
+    color: var(--text-primary) !important;
+}
+
+/* Buttons */
+.soft-button {
+    background: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 20px !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease !important;
+}
+
+.soft-button:hover {
+    border-color: var(--accent-primary) !important;
+    color: var(--accent-primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(204, 153, 170, 0.2) !important;
+}
+
+.primary-soft-button {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    color: #fff !important;
+    transition: all 0.3s ease !important;
+    animation: glow 2s infinite;
+}
+
+.primary-soft-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 5px 20px rgba(204, 153, 170, 0.4) !important;
+}
+
+/* Table styles */
+.users-table {
+    background: transparent !important;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.users-table .ant-table {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+.users-table .ant-table-thead > tr > th {
+    background: var(--bg-tertiary) !important;
+    color: var(--accent-primary) !important;
+    border-bottom: 2px solid var(--accent-primary) !important;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.users-table .ant-table-tbody > tr > td {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: all 0.3s ease;
+}
+
+.users-table .ant-table-tbody > tr:hover > td {
+    background: var(--bg-tertiary) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Table row animation */
+.users-table .ant-table-tbody > tr {
+    animation: slideIn 0.3s ease-out;
+    animation-fill-mode: both;
+}
+
+.users-table .ant-table-tbody > tr:nth-child(1) { animation-delay: 0.1s; }
+.users-table .ant-table-tbody > tr:nth-child(2) { animation-delay: 0.15s; }
+.users-table .ant-table-tbody > tr:nth-child(3) { animation-delay: 0.2s; }
+.users-table .ant-table-tbody > tr:nth-child(4) { animation-delay: 0.25s; }
+.users-table .ant-table-tbody > tr:nth-child(5) { animation-delay: 0.3s; }
+
+/* User cell */
+.user-cell {
+    transition: transform 0.3s ease;
+}
+
+.user-cell:hover {
+    transform: translateX(5px);
+}
+
+.user-avatar {
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 20px rgba(204, 153, 170, 0.5);
+}
+
+/* Action buttons */
+.action-buttons {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+tr:hover .action-buttons {
+    opacity: 1;
+}
+
+.action-btn {
+    transition: all 0.3s ease !important;
+}
+
+.action-btn.view:hover {
+    color: #1890ff !important;
+    transform: scale(1.1);
+}
+
+.action-btn.edit:hover {
+    color: #52c41a !important;
+    transform: scale(1.1);
+}
+
+.action-btn.delete:hover {
+    color: #ff4d4f !important;
+    transform: scale(1.1);
+}
+
+/* Role tag */
+.role-tag {
+    transition: all 0.3s ease !important;
+    cursor: pointer;
+}
+
+.role-tag:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.role-emoji {
+    margin-right: 4px;
+    animation: pulse 2s infinite;
+}
+
+/* Status badge */
+.status-badge {
+    transition: transform 0.3s ease;
+}
+
+.status-badge:hover {
+    transform: scale(1.05);
+}
+
+/* Pagination */
+.soft-pagination .ant-pagination-item {
+    background: var(--bg-tertiary) !important;
+    border-color: var(--border-color) !important;
+    transition: all 0.3s ease !important;
+}
+
+.soft-pagination .ant-pagination-item a {
+    color: var(--text-primary) !important;
+}
+
+.soft-pagination .ant-pagination-item:hover {
+    border-color: var(--accent-primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(204, 153, 170, 0.3);
+}
+
+.soft-pagination .ant-pagination-item-active {
+    background: var(--accent-primary) !important;
+    border-color: var(--accent-primary) !important;
+}
+
+.soft-pagination .ant-pagination-item-active a {
+    color: #fff !important;
+}
+
+/* Modal styles */
+.dark-modal .ant-modal-content {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.dark-modal .ant-modal-header {
+    background: var(--bg-tertiary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.dark-modal .ant-modal-title {
+    color: var(--accent-primary) !important;
+}
+
+.dark-modal .ant-modal-close {
+    color: var(--text-secondary) !important;
+    transition: all 0.3s ease;
+}
+
+.dark-modal .ant-modal-close:hover {
+    color: var(--accent-primary) !important;
+    transform: rotate(90deg);
+}
+
+/* Form styles */
+.dark-form .ant-form-item-label > label {
+    color: var(--text-secondary) !important;
+}
+
+.dark-input {
+    background: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease !important;
+}
+
+.dark-input:hover,
+.dark-input:focus {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 10px rgba(204, 153, 170, 0.3) !important;
+    transform: translateY(-1px);
+}
+
+.dark-select .ant-select-selector {
+    background: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-select .ant-select-selection-item {
+    color: var(--text-primary) !important;
+}
+
+/* User profile */
+.user-profile {
+    padding: 20px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding: 24px;
+    background: var(--bg-tertiary);
+    border-radius: 16px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.profile-avatar {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.profile-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 24px rgba(204, 153, 170, 0.4);
+}
+
+.profile-title h2 {
+    margin: 0 0 8px 0;
+    color: var(--text-primary);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Detail sections */
+.detail-section {
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+    animation: slideIn 0.4s ease-out;
+}
+
+.detail-section:hover {
+    transform: translateX(5px);
+}
+
+.detail-section h3 {
+    margin: 0 0 16px 0;
+    color: var(--accent-primary);
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.detail-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--accent-primary);
+    transition: width 0.3s ease;
+}
+
+.detail-section:hover h3::after {
+    width: 100px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.detail-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.detail-icon {
+    font-size: 20px;
+    color: var(--accent-primary);
+    transition: transform 0.3s ease;
+}
+
+.detail-item:hover .detail-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.detail-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-item label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.detail-item span {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Profile actions */
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.status-switch {
+    background: var(--bg-tertiary) !important;
+    transition: all 0.3s ease !important;
+}
+
+.status-switch:hover {
+    transform: scale(1.05);
+}
+
+/* Dark popconfirm */
+.dark-popconfirm .ant-popover-content {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+}
+
+.dark-popconfirm .ant-popover-message {
+    color: var(--text-primary) !important;
+}
+
+.dark-popconfirm .ant-popover-buttons button {
+    border-radius: 4px !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-secondary);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .users-container {
+        padding: 16px;
+    }
+
+    .card-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .search-input,
+    .filter-select {
+        width: 100%;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
